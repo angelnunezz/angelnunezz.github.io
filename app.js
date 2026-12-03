@@ -25,6 +25,8 @@ const UI = {
 };
 
 const C = CONTENIDO;
+// Versión de la publicación (sale de index.html) para que el móvil descargue siempre lo último
+const VERSION = (document.querySelector('script[src^="app.js"]')?.getAttribute("src").split("v=")[1]) || "";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -44,7 +46,7 @@ function buttons(lang) {
   const t = UI[lang];
   return `
     <a class="btn primary" href="mailto:${esc(C.email)}">${t.escribeme}</a>
-    <a class="btn" href="${esc(C.cv[lang])}" target="_blank" rel="noopener">${t.descargarCV}</a>
+    <a class="btn" href="${esc(C.cv[lang])}?v=${VERSION}" target="_blank" rel="noopener">${t.descargarCV}</a>
     <a class="btn" href="${esc(C.linkedin)}" target="_blank" rel="noopener">${t.verLinkedin}</a>`;
 }
 

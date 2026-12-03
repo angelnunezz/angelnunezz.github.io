@@ -22,8 +22,8 @@ const CONTENIDO = {
   // ---------- Solo para el CV en PDF ----------
   // El CV se genera automáticamente con estos datos y los del resto del archivo.
   perfilCV: {
-    es: "Estudiante de último año de ADE en la Universidad de Salamanca, especializándome en finanzas. Preparo la certificación EFA (European Financial Advisor) de EFPA y desarrollo mi TFG sobre valoración de proyectos empresariales. Experiencia en asesoramiento a clientes, organización de eventos y trabajo en equipo. Muy deportista (he completado una maratón), lo que me ha dado constancia y disciplina. Aprendo rápido y disfruto el trato con las personas.",
-    en: "Final-year Business Administration student at the University of Salamanca, specialising in finance. Preparing for EFPA's EFA (European Financial Advisor) certification and writing my bachelor's thesis on business project valuation. Experience in client advisory, event organisation and teamwork. A keen athlete (marathon finisher), which has given me consistency and discipline. Fast learner and people-oriented."
+    es: "Estudiante de último año de ADE en la Universidad de Salamanca, especializándome en finanzas. Preparo la certificación EFA (European Financial Advisor) de EFPA y desarrollo mi TFG sobre valoración de proyectos empresariales. Experiencia en asesoramiento a clientes, organización de eventos y trabajo en equipo. Muy deportista, lo que me ha dado constancia y disciplina. Aprendo rápido y disfruto el trato con las personas.",
+    en: "Final-year Business Administration student at the University of Salamanca, specialising in finance. Preparing for EFPA's EFA (European Financial Advisor) certification and writing my bachelor's thesis on business project valuation. Experience in client advisory, event organisation and teamwork. A keen athlete, which has given me consistency and discipline. Fast learner and people-oriented."
   },
 
   // ---------- Portada ----------
@@ -65,13 +65,13 @@ const CONTENIDO = {
     es: [
       "Tengo {edad} años y me apasionan las finanzas, sobre todo entender cuánto vale realmente una empresa o un proyecto, y por qué. Esa curiosidad me ha llevado a elegir la valoración de proyectos empresariales como tema de mi Trabajo de Fin de Grado.",
       "Compagino el último curso de ADE con la preparación de la certificación EFA (European Financial Advisor) de EFPA, la acreditación de referencia para el asesoramiento financiero a clientes.",
-      "El deporte es una parte enorme de mi vida: entreno muchísimo y he terminado una maratón. Me ha dado constancia, disciplina y capacidad de sacrificio, y eso es lo que llevo a todo lo que hago.",
+      "El deporte es una parte enorme de mi vida y entreno muchísimo. Me ha dado constancia, disciplina y capacidad de sacrificio, y eso es lo que llevo a todo lo que hago.",
       "Aprendo rápido y disfruto el trato con las personas. Busco un sitio donde aplicar lo que estudio y seguir creciendo."
     ],
     en: [
       "I'm {edad} and passionate about finance, above all about understanding what a company or a project is really worth, and why. That curiosity led me to choose business project valuation as the topic of my bachelor's thesis.",
       "Alongside my final year, I'm preparing for EFPA's EFA (European Financial Advisor) certification, the benchmark qualification for providing financial advice to clients.",
-      "Sport is a huge part of my life: I train a lot and I've finished a marathon. It has given me consistency, discipline and the ability to push through, and that's what I bring to everything I do.",
+      "Sport is a huge part of my life and I train a lot. It has given me consistency, discipline and the ability to push through, and that's what I bring to everything I do.",
       "I learn fast and enjoy working with people. I'm looking for a place to apply what I study and keep growing."
     ]
   },
