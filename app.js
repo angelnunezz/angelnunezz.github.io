@@ -4,21 +4,21 @@
 const UI = {
   es: {
     resumen: "Resumen", sobreMi: "Sobre mí", proyectos: "Proyectos", experiencia: "Experiencia",
-    formacion: "Formación", habilidades: "Habilidades", competencias: "Competencias", herramientas: "Herramientas", idiomas: "Idiomas",
+    formacion: "Formación", logros: "Logros", habilidades: "Habilidades", competencias: "Competencias", herramientas: "Herramientas", idiomas: "Idiomas",
     contactoTitulo: "¿Hablamos?",
     contactoTexto: "Estoy abierto a oportunidades en finanzas en cualquier ciudad. Escríbeme: normalmente respondo en pocas horas y siempre en menos de 24.",
     respuesta: "Respuesta en menos de 24 h",
-    meta: (c) => ({ "sobre-mi": "Quién soy y qué busco", proyectos: `${c.proyectos.length} ${c.proyectos.length === 1 ? "proyecto" : "proyectos"}`, experiencia: `${c.experiencia.length} experiencias`, formacion: `${c.formacion.length} títulos`, habilidades: "Competencias, herramientas, idiomas" }),
+    meta: (c) => ({ proyectos: `${c.proyectos.length} ${c.proyectos.length === 1 ? "proyecto" : "proyectos"}`, experiencia: `${c.experiencia.length} experiencias`, formacion: `${c.formacion.length} títulos`, logros: `${c.logros.length} ${c.logros.length === 1 ? "logro" : "logros"}` }),
     escribeme: "Escríbeme", llamame: "Llámame", lblEmail: "Email", lblTel: "Teléfono", lblNac: "Fecha de nacimiento", descargarCV: "Descargar CV", verLinkedin: "LinkedIn", verProyecto: "Ver proyecto",
     nav: [["sobre-mi", "Sobre mí"], ["experiencia", "Experiencia"], ["contacto", "Contacto"]]
   },
   en: {
     resumen: "Overview", sobreMi: "About me", proyectos: "Projects", experiencia: "Experience",
-    formacion: "Education", habilidades: "Skills", competencias: "Key skills", herramientas: "Tools", idiomas: "Languages",
+    formacion: "Education", logros: "Achievements", habilidades: "Skills", competencias: "Key skills", herramientas: "Tools", idiomas: "Languages",
     contactoTitulo: "Let's talk.",
     contactoTexto: "I'm open to finance opportunities in any city. Drop me a line: I usually reply within a few hours, and always within 24.",
     respuesta: "Reply within 24 h",
-    meta: (c) => ({ "sobre-mi": "Who I am and what I'm after", proyectos: `${c.proyectos.length} ${c.proyectos.length === 1 ? "project" : "projects"}`, experiencia: `${c.experiencia.length} roles`, formacion: `${c.formacion.length} qualifications`, habilidades: "Skills, tools, languages" }),
+    meta: (c) => ({ proyectos: `${c.proyectos.length} ${c.proyectos.length === 1 ? "project" : "projects"}`, experiencia: `${c.experiencia.length} roles`, formacion: `${c.formacion.length} qualifications`, logros: `${c.logros.length} ${c.logros.length === 1 ? "achievement" : "achievements"}` }),
     escribeme: "Email me", llamame: "Call me", lblEmail: "Email", lblTel: "Phone", lblNac: "Date of birth", descargarCV: "Download CV", verLinkedin: "LinkedIn", verProyecto: "View project",
     nav: [["sobre-mi", "About"], ["experiencia", "Experience"], ["contacto", "Contact"]]
   }
@@ -27,6 +27,14 @@ const UI = {
 const C = CONTENIDO;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Edad calculada a partir de "nacimiento" (año-mes), para no tener que actualizarla a mano
+function edad() {
+  const [y, m] = (C.nacimiento || "").split("-").map(Number);
+  if (!y) return "";
+  const now = new Date();
+  return now.getFullYear() - y - (now.getMonth() + 1 < m ? 1 : 0);
+}
 
 function initials(name) {
   return name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("");
@@ -64,7 +72,13 @@ function render(lang) {
       <span class="row-side">${esc(r.detalle[lang])}</span>
     </li>`).join("");
 
-  $("about").innerHTML = C.sobreMi[lang].map((p) => `<p>${esc(p)}</p>`).join("");
+  $("about").innerHTML = C.sobreMi[lang].map((p) => `<p>${esc(p.replace("{edad}", edad()))}</p>`).join("");
+
+  $("achievements").innerHTML = C.logros.map((l) => `
+    <article class="achievement">
+      <div class="ach-head"><h3>${esc(l.titulo[lang])}</h3>${l.detalle[lang] ? `<span class="pill">${esc(l.detalle[lang])}</span>` : ""}</div>
+      <p>${esc(l.texto[lang])}</p>
+    </article>`).join("");
 
   $("projects").innerHTML = C.proyectos.map((p) => `
     <article class="card">
@@ -106,7 +120,6 @@ function render(lang) {
   $("contact-details").innerHTML = [
     [t.lblEmail, `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`],
     C.telefono ? [t.lblTel, `<a href="tel:+34${esc(tel)}">${esc(C.telefono)}</a>`] : null,
-    C.fechaNacimiento && C.fechaNacimiento[lang] ? [t.lblNac, esc(C.fechaNacimiento[lang])] : null
   ].filter(Boolean).map(([k, v]) => `<li><span>${k}</span>${v}</li>`).join("");
   $("contact-actions").innerHTML = buttons(lang).replace("</a>", "</a>" + (C.telefono ? `<a class="btn" href="tel:+34${esc(tel)}">${t.llamame}</a>` : ""));
   $("footer").innerHTML = `<span>© ${new Date().getFullYear()} ${esc(C.nombre)}</span><a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`;
@@ -133,6 +146,8 @@ document.addEventListener("click", (e) => {
   const sec = document.querySelector(a.getAttribute("href"));
   if (sec && sec.classList.contains("acc")) toggleAcc(sec, true);
 });
+
+if (C.foto) $("gate-photo").innerHTML = `<img src="${esc(C.foto)}" alt="${esc(C.nombre)}">`;
 
 document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 

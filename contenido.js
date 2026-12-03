@@ -14,16 +14,16 @@ const CONTENIDO = {
   nombreCorto: "Ángel",
   foto: "img/angel.jpg",                     // p. ej. "img/angel.jpg" (vacío = se muestran las iniciales)
   email: "angelnunezgarcia04@gmail.com",
-  telefono: "681 606 870",                   // vacío ("") para que no salga ni en la web ni en el CV
-  fechaNacimiento: { es: "13/10/2004", en: "13 Oct 2004" },  // vacío ("") para ocultarla
+  telefono: "",                     // p. ej. "681 606 870" para mostrarlo en la web y en el CV; vacío = oculto
+  nacimiento: "2004-10",            // año-mes, solo para calcular la edad (no se muestra)
   linkedin: "https://www.linkedin.com/in/%C3%A1ngel-n%C3%BA%C3%B1ez-garc%C3%ADa-b71353244/",
   cv: { es: "cv/CV_Angel_Nunez_Garcia_ES.pdf", en: "cv/CV_Angel_Nunez_Garcia_EN.pdf" },
 
   // ---------- Solo para el CV en PDF ----------
   // El CV se genera automáticamente con estos datos y los del resto del archivo.
   perfilCV: {
-    es: "Estudiante de último año de ADE en la Universidad de Salamanca, especializándome en finanzas. Preparo la certificación EFA (European Financial Advisor) de EFPA y desarrollo mi TFG sobre valoración de proyectos empresariales. Experiencia en asesoramiento a clientes, organización de eventos y trabajo en equipo. Aprendo rápido, soy constante y disfruto el trato con las personas.",
-    en: "Final-year Business Administration student at the University of Salamanca, specialising in finance. Preparing for EFPA's EFA (European Financial Advisor) certification and writing my bachelor's thesis on business project valuation. Experience in client advisory, event organisation and teamwork. Fast learner, consistent and people-oriented."
+    es: "Estudiante de último año de ADE en la Universidad de Salamanca, especializándome en finanzas. Preparo la certificación EFA (European Financial Advisor) de EFPA y desarrollo mi TFG sobre valoración de proyectos empresariales. Experiencia en asesoramiento a clientes, organización de eventos y trabajo en equipo. Muy deportista (he completado una maratón), lo que me ha dado constancia y disciplina. Aprendo rápido y disfruto el trato con las personas.",
+    en: "Final-year Business Administration student at the University of Salamanca, specialising in finance. Preparing for EFPA's EFA (European Financial Advisor) certification and writing my bachelor's thesis on business project valuation. Experience in client advisory, event organisation and teamwork. A keen athlete (marathon finisher), which has given me consistency and discipline. Fast learner and people-oriented."
   },
 
   // ---------- Portada ----------
@@ -61,17 +61,32 @@ const CONTENIDO = {
 
   // ---------- Sobre mí ----------
   sobreMi: {
+    // {edad} se sustituye automáticamente por la edad actual
     es: [
-      "Me apasionan las finanzas y, sobre todo, entender cuánto vale realmente una empresa o un proyecto, y por qué. Esa curiosidad es la que me ha llevado a elegir la valoración de proyectos empresariales como tema de mi Trabajo de Fin de Grado.",
+      "Tengo {edad} años y me apasionan las finanzas, sobre todo entender cuánto vale realmente una empresa o un proyecto, y por qué. Esa curiosidad me ha llevado a elegir la valoración de proyectos empresariales como tema de mi Trabajo de Fin de Grado.",
       "Compagino el último curso de ADE con la preparación de la certificación EFA (European Financial Advisor) de EFPA, la acreditación de referencia para el asesoramiento financiero a clientes.",
-      "Aprendo rápido, soy constante —el deporte me ha enseñado a serlo— y disfruto el trato con las personas. Busco un sitio donde aplicar lo que estudio y seguir creciendo."
+      "El deporte es una parte enorme de mi vida: entreno muchísimo y he terminado una maratón. Me ha dado constancia, disciplina y capacidad de sacrificio, y eso es lo que llevo a todo lo que hago.",
+      "Aprendo rápido y disfruto el trato con las personas. Busco un sitio donde aplicar lo que estudio y seguir creciendo."
     ],
     en: [
-      "I'm passionate about finance and, above all, about understanding what a company or a project is really worth, and why. That curiosity is what led me to choose business project valuation as the topic of my bachelor's thesis.",
+      "I'm {edad} and passionate about finance, above all about understanding what a company or a project is really worth, and why. That curiosity led me to choose business project valuation as the topic of my bachelor's thesis.",
       "Alongside my final year, I'm preparing for EFPA's EFA (European Financial Advisor) certification, the benchmark qualification for providing financial advice to clients.",
-      "I learn fast, I'm consistent —sport has taught me that— and I enjoy working with people. I'm looking for a place to apply what I study and keep growing."
+      "Sport is a huge part of my life: I train a lot and I've finished a marathon. It has given me consistency, discipline and the ability to push through, and that's what I bring to everything I do.",
+      "I learn fast and enjoy working with people. I'm looking for a place to apply what I study and keep growing."
     ]
   },
+
+  // ---------- Logros ----------
+  logros: [
+    {
+      titulo:  { es: "Maratón completada", en: "Marathon finisher" },
+      detalle: { es: "42,195 km", en: "42.195 km" },
+      texto: {
+        es: "Terminé una maratón completa. Meses de entrenamiento, constancia y cabeza fría para llegar a la meta.",
+        en: "I completed a full marathon. Months of training, consistency and a cool head to reach the finish line."
+      }
+    }
+  ],
 
   // ---------- Proyectos ----------
   proyectos: [

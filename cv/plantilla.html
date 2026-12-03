@@ -5,7 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <title>CV</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
   :root {
@@ -15,7 +15,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 210mm; height: 297mm; }
-  body { font-family: "Inter", sans-serif; color: var(--ink); font-size: 9.4pt; line-height: 1.45;
+  body { font-family: "Plus Jakarta Sans", sans-serif; color: var(--ink); font-size: 9.4pt; line-height: 1.45;
          -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .page { display: grid; grid-template-columns: 68mm 1fr; height: 297mm; overflow: hidden; }
 
@@ -70,6 +70,8 @@
     <div id="tools"></div>
     <h2 id="h-skills"></h2>
     <div class="tags" id="skills"></div>
+    <h2 id="h-achievements"></h2>
+    <div id="achievements"></div>
   </aside>
   <main class="main">
     <div class="name" id="name"></div>
@@ -89,18 +91,18 @@
   const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "es";
   const C = CONTENIDO;
   const T = {
-    es: { contact: "Contacto", languages: "Idiomas", tools: "Herramientas", skills: "Competencias",
+    es: { contact: "Contacto", languages: "Idiomas", tools: "Herramientas", skills: "Competencias", achievements: "Logros",
           exp: "Experiencia", edu: "Formación", proj: "Proyectos", email: "Email", phone: "Teléfono",
-          location: "Ubicación", birth: "Fecha de nacimiento", web: "LinkedIn", role: "Estudiante de ADE · Finanzas" },
-    en: { contact: "Contact", languages: "Languages", tools: "Tools", skills: "Skills",
+          location: "Ubicación", birth: "Edad", years: "años", web: "LinkedIn", role: "Estudiante de ADE · Finanzas" },
+    en: { contact: "Contact", languages: "Languages", tools: "Tools", skills: "Skills", achievements: "Achievements",
           exp: "Experience", edu: "Education", proj: "Projects", email: "Email", phone: "Phone",
-          location: "Location", birth: "Date of birth", web: "LinkedIn", role: "Business Administration student · Finance" }
+          location: "Location", birth: "Age", years: "years old", web: "LinkedIn", role: "Business Administration student · Finance" }
   }[lang];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const $ = (id) => document.getElementById(id);
   document.documentElement.lang = lang;
 
-  ["contact", "languages", "tools", "skills", "exp", "edu", "proj"].forEach((k) => {
+  ["contact", "languages", "tools", "skills", "achievements", "exp", "edu", "proj"].forEach((k) => {
     $("h-" + (k === "contact" ? "contact" : k === "languages" ? "languages" : k)).textContent = T[k];
   });
   if (C.foto) $("photo").innerHTML = `<img src="../${esc(C.foto)}">`; else $("photo").remove();
@@ -112,13 +114,14 @@
   $("contact").innerHTML = [
     [T.email, `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`],
     C.telefono ? [T.phone, esc(C.telefono)] : null,
-    C.fechaNacimiento && C.fechaNacimiento[lang] ? [T.birth, esc(C.fechaNacimiento[lang])] : null,
+    C.nacimiento ? [T.birth, `${(() => { const [y, m] = C.nacimiento.split("-").map(Number); const n = new Date(); return n.getFullYear() - y - (n.getMonth() + 1 < m ? 1 : 0); })()} ${T.years}`] : null,
     ubic ? [T.location, `${esc(ubic.valor[lang])}<br>${esc(ubic.detalle[lang])}`] : null,
     [T.web, `<a href="${esc(C.linkedin)}">${esc(C.nombre)} ↗</a>`]
   ].filter(Boolean).map(([k, v]) => `<div class="contact-item"><span>${k}</span>${v}</div>`).join("");
 
   $("languages").innerHTML = C.idiomas.map((i) => `<div class="kv"><b>${esc(i.idioma[lang])}</b><i>${esc(i.nivel[lang])}</i></div>`).join("");
   $("tools").innerHTML = C.herramientas.map((h) => `<div class="kv"><b>${esc(h.nombre)}</b></div>`).join("");
+  $("achievements").innerHTML = C.logros.map((l) => `<div class="kv"><b>${esc(l.titulo[lang])}</b><i>${esc(l.detalle[lang])}</i></div>`).join("");
   $("skills").innerHTML = C.competencias[lang].map((s) => `<span class="tag">${esc(s)}</span>`).join("");
 
   $("experience").innerHTML = C.experiencia.map((e) => `
