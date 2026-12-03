@@ -48,9 +48,9 @@ const CONTENIDO = {
     { etiqueta: { es: "Prácticas", en: "Internship" },
       valor:    { es: "Finanzas y contabilidad · Roeirasa", en: "Finance and accounting · Roeirasa" },
       detalle:  { es: "Ene – Mar 2027", en: "Jan – Mar 2027" } },
-    { etiqueta: { es: "Certificación", en: "Certification" },
-      valor:    { es: "EFA · European Financial Advisor (EFPA)", en: "EFA · European Financial Advisor (EFPA)" },
-      detalle:  { es: "Examen marzo 2027", en: "Exam March 2027" } },
+    { etiqueta: { es: "Certificaciones", en: "Certifications" },
+      valor:    { es: "EIP y EFA · EFPA", en: "EIP and EFA · EFPA" },
+      detalle:  { es: "Dic 2026 · Mar 2027", en: "Dec 2026 · Mar 2027" } },
     { etiqueta: { es: "Inglés", en: "English" },
       valor:    { es: "Nivel B2, preparando C1", en: "B2 level, working towards C1" },
       detalle:  { es: "B2 → C1", en: "B2 → C1" } },
@@ -110,8 +110,8 @@ const CONTENIDO = {
       empresa: "Roeirasa, S.A.U.",
       fechas:  { es: "Ene – Mar 2027", en: "Jan – Mar 2027" },
       texto: {
-        es: "Unas 300 horas de prácticas (lunes a viernes, de 9:00 a 14:00) en las áreas de contabilidad y finanzas, con alguna tarea de programación, de una empresa líder en distribución industrial. Vuelvo a la empresa en la que empecé desde el almacén, ahora en el área financiera.",
-        en: "Around 300 hours (Monday to Friday, 9 am to 2 pm) in the accounting and finance areas, with some programming tasks, at a leading industrial distribution company. I'm returning to the company where I started in the warehouse, now on the finance side."
+        es: "Unas 300 horas de prácticas en las áreas de contabilidad y finanzas, con alguna tarea de programación, de una empresa líder en distribución industrial. Vuelvo a la empresa en la que empecé desde el almacén, ahora en el área financiera.",
+        en: "Around 300 hours in the accounting and finance areas, with some programming tasks, at a leading industrial distribution company. I'm returning to the company where I started in the warehouse, now on the finance side."
       }
     },
     {
@@ -154,6 +154,9 @@ const CONTENIDO = {
 
   // ---------- Formación ----------
   formacion: [
+    { titulo: { es: "Certificación EIP · European Investment Practitioner", en: "EIP Certification · European Investment Practitioner" },
+      centro: "EFPA España",
+      fechas: { es: "Examen 17 dic 2026", en: "Exam 17 Dec 2026" } },
     { titulo: { es: "Certificación EFA · European Financial Advisor", en: "EFA Certification · European Financial Advisor" },
       centro: "EFPA España",
       fechas: { es: "Examen marzo 2027", en: "Exam March 2027" } },
@@ -161,7 +164,7 @@ const CONTENIDO = {
       centro: "Universidad de Salamanca",
       fechas: { es: "2023 – 2027 · 4º curso", en: "2023 – 2027 · Final year" } },
     { titulo: { es: "Bachillerato de Ciencias Sociales", en: "High School Diploma · Social Sciences" },
-      centro: "",
+      centro: "Colegio María Inmaculada · Vigo",
       fechas: { es: "", en: "" } }
   ],
 

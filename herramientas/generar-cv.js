@@ -11,9 +11,11 @@ const path = require("path");
     await page.goto(`file://${root}/cv/plantilla.html?lang=${lang}`);
     await page.waitForLoadState("networkidle");
     await page.evaluate(() => document.fonts.ready);
+    // Cuánto se sale el contenido por debajo del final de la página (en píxeles)
     const overflow = await page.evaluate(() => {
-      const m = document.querySelector(".main"), s = document.querySelector(".side");
-      return Math.max(m.scrollHeight - m.clientHeight, s.scrollHeight - s.clientHeight);
+      const pageBottom = document.querySelector(".page").getBoundingClientRect().bottom;
+      const lasts = [".main", ".side"].map((sel) => document.querySelector(sel).lastElementChild.getBoundingClientRect().bottom);
+      return Math.ceil(Math.max(...lasts) + 20 - pageBottom);   // 20px de margen mínimo
     });
     if (overflow > 0) console.warn(`AVISO (${lang}): el contenido no cabe en una página (sobran ${overflow}px)`);
     const out = path.join(root, "cv", `CV_Angel_Nunez_Garcia_${lang.toUpperCase()}.pdf`);
