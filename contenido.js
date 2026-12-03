@@ -1,0 +1,171 @@
+/*
+ * ============================================================
+ *  CONTENIDO DE LA WEB DE ÁNGEL
+ *  Este es el ÚNICO archivo que hay que tocar para actualizar
+ *  la web: textos, experiencia, formación, proyectos, enlaces.
+ *  Cada texto tiene su versión en español (es) y en inglés (en).
+ * ============================================================
+ */
+
+const CONTENIDO = {
+
+  // ---------- Datos generales ----------
+  nombre: "Ángel Núñez García",
+  nombreCorto: "Ángel",
+  foto: "img/angel.jpg",                     // p. ej. "img/angel.jpg" (vacío = se muestran las iniciales)
+  email: "angelnunezgarcia04@gmail.com",
+  telefono: "681 606 870",                   // vacío ("") para que no salga ni en la web ni en el CV
+  fechaNacimiento: { es: "13/10/2004", en: "13 Oct 2004" },  // vacío ("") para ocultarla
+  linkedin: "https://www.linkedin.com/in/%C3%A1ngel-n%C3%BA%C3%B1ez-garc%C3%ADa-b71353244/",
+  cv: { es: "cv/CV_Angel_Nunez_Garcia_ES.pdf", en: "cv/CV_Angel_Nunez_Garcia_EN.pdf" },
+
+  // ---------- Solo para el CV en PDF ----------
+  // El CV se genera automáticamente con estos datos y los del resto del archivo.
+  perfilCV: {
+    es: "Estudiante de último año de ADE en la Universidad de Salamanca, especializándome en finanzas. Preparo la certificación EFA (European Financial Advisor) de EFPA y desarrollo mi TFG sobre valoración de proyectos empresariales. Experiencia en asesoramiento a clientes, organización de eventos y trabajo en equipo. Aprendo rápido, soy constante y disfruto el trato con las personas.",
+    en: "Final-year Business Administration student at the University of Salamanca, specialising in finance. Preparing for EFPA's EFA (European Financial Advisor) certification and writing my bachelor's thesis on business project valuation. Experience in client advisory, event organisation and teamwork. Fast learner, consistent and people-oriented."
+  },
+
+  // ---------- Portada ----------
+  portada: {
+    saludo:   { es: "Hola, soy Ángel.", en: "Hi, I'm Ángel." },
+    titular:  {
+      es: "Finanzas, valoración de empresas y asesoramiento.",
+      en: "Finance, company valuation and advisory."
+    },
+    intro: {
+      es: "Estudiante de último año de ADE en la Universidad de Salamanca. Preparo la certificación EFA de EFPA y quiero incorporarme a un equipo de finanzas donde aportar desde el primer día.",
+      en: "Final-year Business Administration student at the University of Salamanca. I'm preparing for the EFPA's EFA certification and I'm looking to join a finance team where I can contribute from day one."
+    },
+    estado: { es: "Disponible · Movilidad geográfica total", en: "Available · Fully open to relocation" }
+  },
+
+  // ---------- Resumen (lista estilo "cartera") ----------
+  resumen: [
+    { etiqueta: { es: "Grado", en: "Degree" },
+      valor:    { es: "ADE · Universidad de Salamanca", en: "Business Administration · Univ. of Salamanca" },
+      detalle:  { es: "4º curso", en: "Final year" } },
+    { etiqueta: { es: "Prácticas", en: "Internship" },
+      valor:    { es: "Finanzas y contabilidad · Roeirasa", en: "Finance and accounting · Roeirasa" },
+      detalle:  { es: "Ene – Mar 2027", en: "Jan – Mar 2027" } },
+    { etiqueta: { es: "Certificación", en: "Certification" },
+      valor:    { es: "EFA · European Financial Advisor (EFPA)", en: "EFA · European Financial Advisor (EFPA)" },
+      detalle:  { es: "Examen marzo 2027", en: "Exam March 2027" } },
+    { etiqueta: { es: "Inglés", en: "English" },
+      valor:    { es: "Nivel B2, preparando C1", en: "B2 level, working towards C1" },
+      detalle:  { es: "B2 → C1", en: "B2 → C1" } },
+    { etiqueta: { es: "Ubicación", en: "Location" },
+      valor:    { es: "Vigo · Salamanca", en: "Vigo · Salamanca, Spain" },
+      detalle:  { es: "Movilidad total", en: "Open to relocate" } }
+  ],
+
+  // ---------- Sobre mí ----------
+  sobreMi: {
+    es: [
+      "Me apasionan las finanzas y, sobre todo, entender cuánto vale realmente una empresa o un proyecto, y por qué. Esa curiosidad es la que me ha llevado a elegir la valoración de proyectos empresariales como tema de mi Trabajo de Fin de Grado.",
+      "Compagino el último curso de ADE con la preparación de la certificación EFA (European Financial Advisor) de EFPA, la acreditación de referencia para el asesoramiento financiero a clientes.",
+      "Aprendo rápido, soy constante —el deporte me ha enseñado a serlo— y disfruto el trato con las personas. Busco un sitio donde aplicar lo que estudio y seguir creciendo."
+    ],
+    en: [
+      "I'm passionate about finance and, above all, about understanding what a company or a project is really worth, and why. That curiosity is what led me to choose business project valuation as the topic of my bachelor's thesis.",
+      "Alongside my final year, I'm preparing for EFPA's EFA (European Financial Advisor) certification, the benchmark qualification for providing financial advice to clients.",
+      "I learn fast, I'm consistent —sport has taught me that— and I enjoy working with people. I'm looking for a place to apply what I study and keep growing."
+    ]
+  },
+
+  // ---------- Proyectos ----------
+  proyectos: [
+    {
+      estado: { es: "En curso", en: "In progress" },
+      titulo: { es: "TFG · Valoración de proyectos empresariales", en: "Thesis · Business project valuation" },
+      texto: {
+        es: "¿Es rentable este proyecto? ¿Qué tendría que mejorar? ¿Merece la pena invertir en él? ¿Está infravalorado o sobrevalorado? En mi Trabajo de Fin de Grado respondo a estas preguntas con análisis financiero y criterios de inversión como el VAN y la TIR.",
+        en: "Is this project profitable? What should it improve? Is it worth investing in? Is it undervalued or overvalued? In my bachelor's thesis I answer these questions using financial analysis and investment criteria such as NPV and IRR."
+      },
+      etiquetas: ["Valoración", "Rentabilidad", "VAN · TIR", "Decisión de inversión"],
+      etiquetasEn: ["Valuation", "Profitability", "NPV · IRR", "Investment decisions"],
+      enlace: ""                  // cuando haya algo que enseñar, poner aquí el enlace
+    }
+  ],
+
+  // ---------- Experiencia ----------
+  experiencia: [
+    {
+      puesto:  { es: "Prácticas · Contabilidad y finanzas", en: "Intern · Accounting and finance" },
+      empresa: "Roeirasa, S.A.U.",
+      fechas:  { es: "Ene – Mar 2027", en: "Jan – Mar 2027" },
+      texto: {
+        es: "Unas 300 horas de prácticas (lunes a viernes, de 9:00 a 14:00) en las áreas de contabilidad y finanzas, con alguna tarea de programación, de una empresa líder en distribución industrial. Vuelvo a la empresa en la que empecé desde el almacén, ahora en el área financiera.",
+        en: "Around 300 hours (Monday to Friday, 9 am to 2 pm) in the accounting and finance areas, with some programming tasks, at a leading industrial distribution company. I'm returning to the company where I started in the warehouse, now on the finance side."
+      }
+    },
+    {
+      puesto:  { es: "Promotor de eventos universitarios", en: "University events promoter" },
+      empresa: "",
+      fechas:  { es: "May 2024 – Sep 2026", en: "May 2024 – Sep 2026" },
+      texto: {
+        es: "Organización y promoción de eventos para jóvenes y universitarios en Salamanca y Vigo: coordinación con los locales, captación de público y gestión de cada evento de principio a fin.",
+        en: "Organised and promoted events for students and young people in Salamanca and Vigo: coordinating with venues, attracting attendees and managing each event from start to finish."
+      }
+    },
+    {
+      puesto:  { es: "Mozo de almacén", en: "Warehouse operative" },
+      empresa: "Roeirasa, S.A.U.",
+      fechas:  { es: "Verano 2025", en: "Summer 2025" },
+      texto: {
+        es: "Recepción, embalaje y reexpedición de pedidos. Empecé por el puesto más básico de la empresa y entendí de primera mano cómo funciona su cadena logística.",
+        en: "Receiving, packing and dispatching orders. I started from the most basic role in the company and learned first-hand how its supply chain works."
+      }
+    },
+    {
+      puesto:  { es: "Monitor de viajes de fin de curso", en: "End-of-year school trip coordinator" },
+      empresa: "",
+      fechas:  { es: "2022 – 2023", en: "2022 – 2023" },
+      texto: {
+        es: "Capté colegios como clientes, presenté los paquetes de viaje y asesoré a cada grupo para elegir la mejor opción según su presupuesto, incluidas las vías de financiación para alcanzarlo.",
+        en: "Brought in schools as clients, pitched the trip packages and advised each group on the best option for their budget, including the financing options available to reach it."
+      }
+    }
+    ,{
+      puesto:  { es: "Monitor de campamentos deportivos", en: "Sports camp instructor" },
+      empresa: "",
+      fechas:  { es: "Veranos 2021 – 2023", en: "Summers 2021 – 2023" },
+      texto: {
+        es: "Durante tres veranos seguidos, coordiné grupos de niños y jóvenes en campamentos deportivos: planificación de actividades, responsabilidad sobre el grupo y trabajo en equipo con el resto de monitores.",
+        en: "For three consecutive summers I led groups of children and teenagers at sports camps: planning activities, taking responsibility for the group and working as a team with the other instructors."
+      }
+    }
+  ],
+
+  // ---------- Formación ----------
+  formacion: [
+    { titulo: { es: "Certificación EFA · European Financial Advisor", en: "EFA Certification · European Financial Advisor" },
+      centro: "EFPA España",
+      fechas: { es: "Examen marzo 2027", en: "Exam March 2027" } },
+    { titulo: { es: "Grado en Administración y Dirección de Empresas", en: "Bachelor's in Business Administration and Management" },
+      centro: "Universidad de Salamanca",
+      fechas: { es: "2023 – 2027 · 4º curso", en: "2023 – 2027 · Final year" } },
+    { titulo: { es: "Bachillerato de Ciencias Sociales", en: "High School Diploma · Social Sciences" },
+      centro: "",
+      fechas: { es: "", en: "" } }
+  ],
+
+  // ---------- Herramientas ----------
+  herramientas: [
+    { nombre: "Excel",  detalle: { es: "Hojas de cálculo y análisis de datos", en: "Spreadsheets and data analysis" } },
+    { nombre: "Claude · Gemini", detalle: { es: "IA aplicada a investigación y análisis", en: "AI for research and analysis" } }
+  ],
+
+  // ---------- Competencias ----------
+  competencias: {
+    es: ["Análisis financiero", "Valoración de proyectos e inversiones", "Asesoramiento al cliente", "Trabajo en equipo y liderazgo", "Resolución de problemas", "Constancia y capacidad de esfuerzo"],
+    en: ["Financial analysis", "Project and investment valuation", "Client advisory", "Teamwork and leadership", "Problem solving", "Persistence and work ethic"]
+  },
+
+  // ---------- Idiomas ----------
+  idiomas: [
+    { idioma: { es: "Español", en: "Spanish" }, nivel: { es: "Nativo", en: "Native" } },
+    { idioma: { es: "Gallego", en: "Galician" }, nivel: { es: "Nativo", en: "Native" } },
+    { idioma: { es: "Inglés",  en: "English" }, nivel: { es: "B2 · preparando C1", en: "B2 · working towards C1" } }
+  ]
+};

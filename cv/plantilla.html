@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- Plantilla del CV. No hace falta tocarla: los datos salen de contenido.js.
+     Para regenerar los PDF:  node herramientas/generar-cv.js -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #0a0a0b; --muted: #6b6b73; --line: #e3e4e7; --side: #0a0a0b; --side-muted: #9a9aa2;
+    --silver: #c8ccd2;
+    --silver-grad: linear-gradient(135deg, #f4f5f7 0%, #b9bec6 38%, #8d929b 62%, #e3e6ea 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body { font-family: "Inter", sans-serif; color: var(--ink); font-size: 9.4pt; line-height: 1.45;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { display: grid; grid-template-columns: 68mm 1fr; height: 297mm; overflow: hidden; }
+
+  /* Columna oscura */
+  .side { background: var(--side); color: #f5f5f7; padding: 14mm 8mm 12mm 9mm; position: relative; }
+  .side::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 90mm;
+    background: radial-gradient(ellipse at 40% 20%, rgba(200,204,210,.16) 0%, rgba(10,10,11,0) 65%); }
+  .side > * { position: relative; }
+  .photo { width: 40mm; height: 40mm; border-radius: 50%; padding: 1mm; background: var(--silver-grad); margin: 0 auto 8mm; }
+  .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 1mm solid var(--side); display: block; }
+  .side h2 { font-size: 7.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--side-muted);
+             font-weight: 600; margin: 7mm 0 3mm; padding-bottom: 1.6mm; border-bottom: 1px solid #2a2a2f; }
+  .contact-item { margin-bottom: 2.4mm; font-size: 8.6pt; word-break: break-word; }
+  .contact-item span { display: block; font-size: 7pt; color: var(--side-muted); text-transform: uppercase; letter-spacing: .08em; }
+  .contact-item a { color: #f5f5f7; text-decoration: none; }
+  .kv { display: flex; justify-content: space-between; gap: 3mm; margin-bottom: 1.8mm; font-size: 8.6pt; }
+  .kv b { font-weight: 600; }
+  .kv i { font-style: normal; color: var(--silver); text-align: right; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.6mm; }
+  .tag { font-size: 7.8pt; border: 1px solid #34343a; border-radius: 99px; padding: .8mm 2.6mm; color: #e5e5ea; }
+
+  /* Columna principal */
+  .main { padding: 12mm 12mm 10mm 11mm; }
+  .name { font-size: 25pt; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
+  .role { font-size: 11pt; font-weight: 600; color: var(--muted); margin-top: 1.8mm; letter-spacing: -.01em; }
+  .bar { height: 1.1mm; width: 22mm; background: var(--silver-grad); border-radius: 99px; margin: 4.5mm 0 4mm; }
+  .profile { color: #2c2d31; }
+  .main h2 { font-size: 7.8pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--ink);
+             margin: 5.6mm 0 2.8mm; display: flex; align-items: center; gap: 3mm; }
+  .main h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .item { margin-bottom: 3.1mm; padding-left: 4mm; border-left: 1.4px solid var(--line); position: relative; }
+  .item::before { content: ""; position: absolute; left: -1.55mm; top: 1.3mm; width: 2.4mm; height: 2.4mm; border-radius: 50%;
+                  background: var(--silver-grad); box-shadow: 0 0 0 .5mm #fff, 0 0 0 .75mm #b9bec6; }
+  .item:last-child { margin-bottom: 0; }
+  .item-head { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+  .item-title { font-weight: 700; font-size: 9.8pt; letter-spacing: -.01em; }
+  .item-date { font-size: 8pt; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .item-org { font-size: 8.4pt; color: var(--muted); font-weight: 500; }
+  .item p { color: #2c2d31; margin-top: .8mm; font-size: 8.8pt; }
+  .pill { display: inline-block; font-size: 7pt; font-weight: 700; background: var(--ink); color: #fff; border-radius: 99px; padding: .4mm 2.2mm; margin-left: 2mm; vertical-align: 1px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="side">
+    <div class="photo" id="photo"></div>
+    <h2 id="h-contact"></h2>
+    <div id="contact"></div>
+    <h2 id="h-languages"></h2>
+    <div id="languages"></div>
+    <h2 id="h-tools"></h2>
+    <div id="tools"></div>
+    <h2 id="h-skills"></h2>
+    <div class="tags" id="skills"></div>
+  </aside>
+  <main class="main">
+    <div class="name" id="name"></div>
+    <div class="role" id="role"></div>
+    <div class="bar"></div>
+    <p class="profile" id="profile"></p>
+    <h2 id="h-exp"></h2>
+    <div id="experience"></div>
+    <h2 id="h-edu"></h2>
+    <div id="education"></div>
+    <h2 id="h-proj"></h2>
+    <div id="projects"></div>
+  </main>
+</div>
+<script src="../contenido.js"></script>
+<script>
+  const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "es";
+  const C = CONTENIDO;
+  const T = {
+    es: { contact: "Contacto", languages: "Idiomas", tools: "Herramientas", skills: "Competencias",
+          exp: "Experiencia", edu: "Formación", proj: "Proyectos", email: "Email", phone: "Teléfono",
+          location: "Ubicación", birth: "Fecha de nacimiento", web: "LinkedIn", role: "Estudiante de ADE · Finanzas" },
+    en: { contact: "Contact", languages: "Languages", tools: "Tools", skills: "Skills",
+          exp: "Experience", edu: "Education", proj: "Projects", email: "Email", phone: "Phone",
+          location: "Location", birth: "Date of birth", web: "LinkedIn", role: "Business Administration student · Finance" }
+  }[lang];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const $ = (id) => document.getElementById(id);
+  document.documentElement.lang = lang;
+
+  ["contact", "languages", "tools", "skills", "exp", "edu", "proj"].forEach((k) => {
+    $("h-" + (k === "contact" ? "contact" : k === "languages" ? "languages" : k)).textContent = T[k];
+  });
+  if (C.foto) $("photo").innerHTML = `<img src="../${esc(C.foto)}">`; else $("photo").remove();
+  $("name").textContent = C.nombre;
+  $("role").textContent = T.role;
+  $("profile").textContent = C.perfilCV[lang];
+
+  const ubic = C.resumen.find((r) => r.etiqueta.es === "Ubicación");
+  $("contact").innerHTML = [
+    [T.email, `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`],
+    C.telefono ? [T.phone, esc(C.telefono)] : null,
+    C.fechaNacimiento && C.fechaNacimiento[lang] ? [T.birth, esc(C.fechaNacimiento[lang])] : null,
+    ubic ? [T.location, `${esc(ubic.valor[lang])}<br>${esc(ubic.detalle[lang])}`] : null,
+    [T.web, `<a href="${esc(C.linkedin)}">${esc(C.nombre)} ↗</a>`]
+  ].filter(Boolean).map(([k, v]) => `<div class="contact-item"><span>${k}</span>${v}</div>`).join("");
+
+  $("languages").innerHTML = C.idiomas.map((i) => `<div class="kv"><b>${esc(i.idioma[lang])}</b><i>${esc(i.nivel[lang])}</i></div>`).join("");
+  $("tools").innerHTML = C.herramientas.map((h) => `<div class="kv"><b>${esc(h.nombre)}</b></div>`).join("");
+  $("skills").innerHTML = C.competencias[lang].map((s) => `<span class="tag">${esc(s)}</span>`).join("");
+
+  $("experience").innerHTML = C.experiencia.map((e) => `
+    <div class="item">
+      <div class="item-head"><span class="item-title">${esc(e.puesto[lang])}</span><span class="item-date">${esc(e.fechas[lang])}</span></div>
+      ${e.empresa ? `<div class="item-org">${esc(e.empresa)}</div>` : ""}
+      <p>${esc(e.texto[lang])}</p>
+    </div>`).join("");
+
+  $("education").innerHTML = C.formacion.map((f) => `
+    <div class="item">
+      <div class="item-head"><span class="item-title">${esc(f.titulo[lang])}</span><span class="item-date">${esc(f.fechas[lang])}</span></div>
+      ${f.centro ? `<div class="item-org">${esc(f.centro)}</div>` : ""}
+    </div>`).join("");
+
+  $("projects").innerHTML = C.proyectos.map((p) => `
+    <div class="item">
+      <div class="item-head"><span class="item-title">${esc(p.titulo[lang])}<span class="pill">${esc(p.estado[lang])}</span></span></div>
+      <p>${esc(p.texto[lang])}</p>
+    </div>`).join("");
+</script>
+</body>
+</html>
