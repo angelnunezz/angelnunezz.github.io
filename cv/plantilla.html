@@ -38,13 +38,13 @@
   .tag { font-size: 7.8pt; border: 1px solid #34343a; border-radius: 99px; padding: .8mm 2.6mm; color: #e5e5ea; }
 
   /* Columna principal */
-  .main { padding: 12mm 12mm 10mm 11mm; }
+  .main { padding: 10mm 12mm 9mm 11mm; }
   .name { font-size: 25pt; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
   .role { font-size: 11pt; font-weight: 600; color: var(--muted); margin-top: 1.8mm; letter-spacing: -.01em; }
   .bar { height: 1.1mm; width: 22mm; background: var(--silver-grad); border-radius: 99px; margin: 4mm 0 3.5mm; }
   .profile { color: #2c2d31; font-size: 9pt; }
   .main h2 { font-size: 7.8pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--ink);
-             margin: 4.8mm 0 2.6mm; display: flex; align-items: center; gap: 3mm; }
+             margin: 4.3mm 0 2.4mm; display: flex; align-items: center; gap: 3mm; }
   .main h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   .item { margin-bottom: 2.6mm; padding-left: 4mm; border-left: 1.4px solid var(--line); position: relative; }
   .item::before { content: ""; position: absolute; left: -1.55mm; top: 1.3mm; width: 2.4mm; height: 2.4mm; border-radius: 50%;
@@ -121,7 +121,7 @@
 
   $("languages").innerHTML = C.idiomas.map((i) => `<div class="kv"><b>${esc(i.idioma[lang])}</b><i>${esc(i.nivel[lang])}</i></div>`).join("");
   $("tools").innerHTML = C.herramientas.map((h) => `<div class="kv"><b>${esc(h.nombre)}</b></div>`).join("");
-  $("achievements").innerHTML = C.logros.map((l) => `<div class="kv"><b>${esc(l.titulo[lang])}</b><i>${esc(l.detalle[lang])}</i></div>`).join("");
+  $("achievements").innerHTML = C.logros.map((l) => `<div class="contact-item" style="font-weight:600">${esc(l.titulo[lang])}<span style="text-transform:none;letter-spacing:0;font-size:8pt;color:var(--silver);font-weight:500;margin-top:.4mm">${esc(l.detalle[lang])}</span></div>`).join("");
   $("skills").innerHTML = C.competencias[lang].map((s) => `<span class="tag">${esc(s)}</span>`).join("");
 
   $("experience").innerHTML = C.experiencia.map((e) => `
@@ -140,7 +140,7 @@
   $("projects").innerHTML = C.proyectos.map((p) => `
     <div class="item">
       <div class="item-head"><span class="item-title">${esc(p.titulo[lang])}<span class="pill">${esc(p.estado[lang])}</span></span></div>
-      <p>${esc(p.texto[lang])}</p>
+      <p>${esc((p.textoCV || p.texto)[lang])}</p>
     </div>`).join("");
 </script>
 </body>

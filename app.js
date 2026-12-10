@@ -9,7 +9,7 @@ const UI = {
     contactoTexto: "Estoy abierto a oportunidades en finanzas en cualquier ciudad. Escríbeme: normalmente respondo en pocas horas y siempre en menos de 24.",
     respuesta: "Respuesta en menos de 24 h",
     meta: (c) => ({ proyectos: `${c.proyectos.length} ${c.proyectos.length === 1 ? "proyecto" : "proyectos"}`, experiencia: `${c.experiencia.length} experiencias`, formacion: `${c.formacion.length} títulos`, logros: `${c.logros.length} ${c.logros.length === 1 ? "logro" : "logros"}` }),
-    escribeme: "Escríbeme", llamame: "Llámame", lblEmail: "Email", lblTel: "Teléfono", lblNac: "Fecha de nacimiento", descargarCV: "Descargar CV", verLinkedin: "LinkedIn", verProyecto: "Ver proyecto",
+    escribeme: "Escríbeme", llamame: "Llámame", lblEmail: "Email", lblTel: "Teléfono", lblNac: "Fecha de nacimiento", descargarCV: "Descargar CV", verLinkedin: "LinkedIn", verProyecto: "Ver proyecto", verCert: "Ver certificado", cerrar: "Cerrar",
     nav: [["sobre-mi", "Sobre mí"], ["experiencia", "Experiencia"], ["contacto", "Contacto"]]
   },
   en: {
@@ -19,7 +19,7 @@ const UI = {
     contactoTexto: "I'm open to finance opportunities in any city. Drop me a line: I usually reply within a few hours, and always within 24.",
     respuesta: "Reply within 24 h",
     meta: (c) => ({ proyectos: `${c.proyectos.length} ${c.proyectos.length === 1 ? "project" : "projects"}`, experiencia: `${c.experiencia.length} roles`, formacion: `${c.formacion.length} qualifications`, logros: `${c.logros.length} ${c.logros.length === 1 ? "achievement" : "achievements"}` }),
-    escribeme: "Email me", llamame: "Call me", lblEmail: "Email", lblTel: "Phone", lblNac: "Date of birth", descargarCV: "Download CV", verLinkedin: "LinkedIn", verProyecto: "View project",
+    escribeme: "Email me", llamame: "Call me", lblEmail: "Email", lblTel: "Phone", lblNac: "Date of birth", descargarCV: "Download CV", verLinkedin: "LinkedIn", verProyecto: "View project", verCert: "View certificate", cerrar: "Close",
     nav: [["sobre-mi", "About"], ["experiencia", "Experience"], ["contacto", "Contact"]]
   }
 };
@@ -37,6 +37,34 @@ function edad() {
   const now = new Date();
   return now.getFullYear() - y - (now.getMonth() + 1 < m ? 1 : 0);
 }
+
+// ---- Certificados ----
+function certBtn(item, t) {
+  return item.certificado
+    ? `<button class="cert-btn" data-cert="${esc(item.certificado)}" data-title="${esc((item.titulo[document.documentElement.lang] || ""))}">${t.verCert} →</button>`
+    : "";
+}
+function abrirCert(ruta, titulo) {
+  const esPdf = /\.pdf$/i.test(ruta);
+  $("cert-title").textContent = titulo;
+  $("cert-open").href = ruta;
+  $("cert-body").innerHTML = esPdf
+    ? `<iframe src="${esc(ruta)}#view=FitH" title="${esc(titulo)}"></iframe>`
+    : `<img src="${esc(ruta)}" alt="${esc(titulo)}">`;
+  $("cert-modal").hidden = false;
+  document.body.classList.add("locked");
+}
+function cerrarCert() {
+  $("cert-modal").hidden = true;
+  $("cert-body").innerHTML = "";
+  document.body.classList.remove("locked");
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".cert-btn");
+  if (b) { e.stopPropagation(); abrirCert(b.dataset.cert, b.dataset.title); }
+  if (e.target.id === "cert-modal" || e.target.closest("#cert-close")) cerrarCert();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("cert-modal").hidden) cerrarCert(); });
 
 function initials(name) {
   return name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("");
@@ -80,6 +108,7 @@ function render(lang) {
     <article class="achievement">
       <div class="ach-head"><h3>${esc(l.titulo[lang])}</h3>${l.detalle[lang] ? `<span class="pill">${esc(l.detalle[lang])}</span>` : ""}</div>
       <p>${esc(l.texto[lang])}</p>
+      ${certBtn(l, t)}
     </article>`).join("");
 
   $("projects").innerHTML = C.proyectos.map((p) => `
@@ -103,7 +132,7 @@ function render(lang) {
 
   $("education").innerHTML = C.formacion.map((f) => `
     <li class="row">
-      <div class="row-main"><span class="row-value">${esc(f.titulo[lang])}</span>${f.centro ? `<span class="row-label">${esc(f.centro)}</span>` : ""}</div>
+      <div class="row-main"><span class="row-value">${esc(f.titulo[lang])}</span>${f.centro ? `<span class="row-label">${esc(f.centro)}</span>` : ""}${certBtn(f, t)}</div>
       ${f.fechas[lang] ? `<span class="row-side">${esc(f.fechas[lang])}</span>` : ""}
     </li>`).join("");
 
@@ -123,6 +152,7 @@ function render(lang) {
     [t.lblEmail, `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`],
     C.telefono ? [t.lblTel, `<a href="tel:+34${esc(tel)}">${esc(C.telefono)}</a>`] : null,
   ].filter(Boolean).map(([k, v]) => `<li><span>${k}</span>${v}</li>`).join("");
+  $("cert-close").textContent = t.cerrar;
   $("contact-actions").innerHTML = buttons(lang).replace("</a>", "</a>" + (C.telefono ? `<a class="btn" href="tel:+34${esc(tel)}">${t.llamame}</a>` : ""));
   $("footer").innerHTML = `<span>© ${new Date().getFullYear()} ${esc(C.nombre)}</span><a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`;
 }
@@ -153,7 +183,7 @@ if (C.foto) $("gate-photo").innerHTML = `<img src="${esc(C.foto)}" alt="${esc(C.
 
 document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
-dibujarBanner($("banner"));
+dibujarBanner($("banner"), C.banner);
 
 // Idioma: ?lang=en en la URL > elección guardada > pantalla de elección
 const fromUrl = new URLSearchParams(location.search).get("lang");

@@ -4,11 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ángel Núñez García · Finanzas</title>
-  <meta name="description" content="Ángel Núñez García · Estudiante de ADE (USAL) y candidato a la certificación EFA de EFPA.">
+  <meta name="description" content="Estudiante de último año de ADE en la Universidad de Salamanca. Preparo las certificaciones EIP y EFA de EFPA y busco incorporarme a un equipo de finanzas.">
+  <!-- Vista previa al compartir el enlace -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://angelnunezz.github.io/">
+  <meta property="og:title" content="Ángel Núñez García · Finanzas">
+  <meta property="og:description" content="Estudiante de último año de ADE en la Universidad de Salamanca. Preparo las certificaciones EIP y EFA de EFPA y busco incorporarme a un equipo de finanzas.">
+  <meta property="og:image" content="https://angelnunezz.github.io/img/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://angelnunezz.github.io/img/preview.png">
+  <link rel="icon" href="img/angel.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=202612101520">
+  <link rel="stylesheet" href="styles.css?v=202612101531">
 </head>
 <body>
 
@@ -127,8 +139,20 @@
 
   <footer class="footer" id="footer"></footer>
 
-  <script src="contenido.js?v=202612101520"></script>
-  <script src="js/banner.js?v=202612101520"></script>
-  <script src="app.js?v=202612101520"></script>
+  <!-- Visor de certificados -->
+  <div class="cert-modal" id="cert-modal" hidden>
+    <div class="cert-box" role="dialog" aria-modal="true" aria-labelledby="cert-title">
+      <div class="cert-head">
+        <span id="cert-title"></span>
+        <a id="cert-open" target="_blank" rel="noopener" aria-label="Abrir en otra pestaña">↗</a>
+        <button id="cert-close"></button>
+      </div>
+      <div class="cert-body" id="cert-body"></div>
+    </div>
+  </div>
+
+  <script src="contenido.js?v=202612101531"></script>
+  <script src="js/banner.js?v=202612101531"></script>
+  <script src="app.js?v=202612101531"></script>
 </body>
 </html>

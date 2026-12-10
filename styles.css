@@ -282,14 +282,29 @@ body { overflow-x: clip; }
   border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
 }
 .banner svg { display: block; width: 100%; height: 100%; }
-.bn-trend { stroke-dasharray: 3000; stroke-dashoffset: 3000; animation: draw 2.2s ease-out .2s forwards; }
-.bn-pulse { transform-box: fill-box; transform-origin: center; animation: bnpulse 2.4s ease-in-out infinite; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes bnpulse { 0%, 100% { transform: scale(1); opacity: .25; } 50% { transform: scale(1.9); opacity: 0; } }
 .banner + .avatar { position: relative; margin-top: -56px; margin-left: 20px; z-index: 2; box-shadow: 0 0 0 5px var(--bg), 0 14px 40px rgba(0, 0, 0, .5); }
 @media (max-width: 640px) {
   .hero { padding-top: 12px; }
   .banner { height: 190px; border-radius: 18px; width: calc(100vw - 24px); }
   .banner + .avatar { margin-top: -46px; margin-left: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .bn-trend { stroke-dashoffset: 0; } }
+
+/* ---------- Certificados ---------- */
+.cert-btn {
+  align-self: flex-start; margin-top: 8px; font: 600 12.5px/1 inherit; font-family: inherit; color: var(--fg);
+  background: var(--surface-2); border: 1px solid #34343a; border-radius: 999px; padding: 7px 12px; cursor: pointer;
+  transition: border-color .2s ease, background .2s ease;
+}
+.cert-btn:hover { border-color: var(--silver); background: #232327; }
+.cert-modal { position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, .78); backdrop-filter: blur(6px);
+  display: grid; place-items: center; padding: 16px; animation: fade .25s ease; }
+.cert-modal[hidden] { display: none; }
+.cert-box { width: min(900px, 100%); height: min(88vh, 1100px); background: var(--surface); border: 1px solid #34343a;
+  border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.cert-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 18px; border-bottom: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+.cert-head span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cert-head a { text-decoration: none; color: var(--muted); font-size: 16px; padding: 4px 8px; }
+.cert-head button { font: 600 13px/1 inherit; font-family: inherit; background: var(--silver-grad); color: #0a0a0b; border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.cert-body { flex: 1; background: #1a1a1d; display: grid; place-items: center; overflow: auto; }
+.cert-body iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+.cert-body img { max-width: 100%; max-height: 100%; object-fit: contain; }

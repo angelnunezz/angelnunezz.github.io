@@ -1,81 +1,90 @@
-// Banner de la portada: un gráfico financiero dibujado con código (velas + línea de tendencia).
-// Se genera siempre igual (semilla fija), se ve nítido en cualquier pantalla y no pesa nada.
-function dibujarBanner(contenedor) {
+// Banner de la portada, dibujado con código (nítido en cualquier pantalla y sin peso).
+// Estilos disponibles (se elige en contenido.js -> banner):
+//   "ciudad"   : distrito financiero de noche, con ventanas iluminadas
+//   "ondas"    : ondas plateadas abstractas
+function dibujarBanner(contenedor, estilo) {
   const W = 1200, H = 360;
   let seed = 20041013;
   const rnd = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
 
-  // Serie de precios: paseo aleatorio con tendencia alcista
-  const N = 56, velas = [];
-  let precio = 100;
-  for (let i = 0; i < N; i++) {
-    const apertura = precio;
-    // Tendencia alcista clara con alguna corrección, como un buen valor a largo plazo
-    const tendencia = 0.0075 + 0.006 * Math.sin(i / 7);
-    precio = precio * (1 + tendencia + (rnd() - 0.5) * 0.04);
-    const cierre = precio;
-    velas.push({ apertura, cierre, max: Math.max(apertura, cierre) * (1 + rnd() * 0.015), min: Math.min(apertura, cierre) * (1 - rnd() * 0.015) });
+  const defsComunes = `
+      <linearGradient id="bn-fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset=".6" stop-color="#0a0a0b" stop-opacity="0"/><stop offset="1" stop-color="#0a0a0b" stop-opacity=".7"/>
+      </linearGradient>`;
+
+  let defs = "", cuerpo = "", encuadre = "xMidYMax slice";
+
+  if (estilo === "ondas") {
+    encuadre = "xMidYMid slice";
+    defs = `
+      <linearGradient id="bn-bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#1c1f26"/><stop offset="1" stop-color="#0b0c0f"/>
+      </linearGradient>
+      <radialGradient id="bn-glow" cx=".72" cy=".35" r=".6"><stop offset="0" stop-color="#e3e6ea" stop-opacity=".18"/><stop offset="1" stop-color="#e3e6ea" stop-opacity="0"/></radialGradient>
+      <linearGradient id="bn-wave" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8d929b" stop-opacity="0"/><stop offset=".35" stop-color="#c8ccd2"/><stop offset=".7" stop-color="#f4f5f7"/><stop offset="1" stop-color="#8d929b" stop-opacity=".2"/>
+      </linearGradient>`;
+    let ondas = "";
+    for (let k = 0; k < 34; k++) {
+      const base = 90 + k * 7, amp = 40 + k * 1.6, fase = k * 0.11;
+      let d = "";
+      for (let x = -20; x <= W + 20; x += 20) {
+        const yy = base + Math.sin(x / 210 + fase) * amp * 0.6 + Math.sin(x / 95 + fase * 2) * amp * 0.18;
+        d += (x === -20 ? "M" : "L") + x + "," + yy.toFixed(1) + " ";
+      }
+      ondas += `<path d="${d}" fill="none" stroke="url(#bn-wave)" stroke-width="1.2" opacity="${(0.12 + (k / 34) * 0.55).toFixed(2)}"/>`;
+    }
+    cuerpo = `<rect width="${W}" height="${H}" fill="url(#bn-bg)"/><rect width="${W}" height="${H}" fill="url(#bn-glow)"/>${ondas}`;
+  } else {
+    // ----- Distrito financiero de noche -----
+    defs = `
+      <linearGradient id="bn-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0b0d12"/><stop offset=".65" stop-color="#1a1f2a"/><stop offset="1" stop-color="#2c3340"/>
+      </linearGradient>
+      <radialGradient id="bn-glow" cx=".6" cy="1" r=".75"><stop offset="0" stop-color="#d6dbe3" stop-opacity=".42"/><stop offset="1" stop-color="#c8ccd2" stop-opacity="0"/></radialGradient>
+      <linearGradient id="bn-b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a414e"/><stop offset="1" stop-color="#262b34"/></linearGradient>
+      <linearGradient id="bn-b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2129"/><stop offset="1" stop-color="#121419"/></linearGradient>
+      <linearGradient id="bn-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#e3e6ea" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="bn-b3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0f13"/><stop offset=".5" stop-color="#15181e"/><stop offset="1" stop-color="#0d0f13"/></linearGradient>`;
+
+    let estrellas = "";
+    for (let i = 0; i < 70; i++) estrellas += `<circle cx="${(rnd() * W).toFixed(0)}" cy="${(rnd() * 170).toFixed(0)}" r="${(rnd() * 1.1 + 0.3).toFixed(1)}" fill="#fff" opacity="${(rnd() * 0.5 + 0.1).toFixed(2)}"/>`;
+
+    // capa: [relleno, altura mínima, altura máxima, ancho mín, ancho máx, probabilidad de ventana encendida]
+    const capas = [["url(#bn-b1)", 70, 170, 40, 90, 0.10], ["url(#bn-b2)", 90, 250, 45, 110, 0.16], ["url(#bn-b3)", 50, 150, 60, 140, 0.22]];
+    let edificios = "";
+    capas.forEach(([fill, hmin, hmax, wmin, wmax, luz], c) => {
+      let x = -30;
+      while (x < W + 30) {
+        const w = wmin + rnd() * (wmax - wmin);
+        // las torres más altas, en el centro-derecha (como un distrito de negocios)
+        const centro = Math.exp(-Math.pow((x - W * 0.62) / 330, 2));
+        const h = hmin + (hmax - hmin) * (0.35 * rnd() + 0.65 * centro * rnd() + 0.15);
+        const top = H - h;
+        let g = `<rect x="${x.toFixed(0)}" y="${top.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${fill}"/>`;
+        if (c === 1 && h > 190 && rnd() > 0.4) g += `<rect x="${(x + w / 2 - 1).toFixed(0)}" y="${(top - 34).toFixed(0)}" width="2" height="34" fill="#4a5160"/><circle cx="${(x + w / 2).toFixed(0)}" cy="${(top - 35).toFixed(0)}" r="2.2" fill="#ef4f5a" opacity=".85"/>`;
+        if (c === 1) g += `<rect x="${(x + w * 0.08).toFixed(0)}" y="${top.toFixed(0)}" width="${(w * 0.22).toFixed(0)}" height="${h.toFixed(0)}" fill="url(#bn-shine)"/>`;
+        if (c === 1 && rnd() > 0.6) g += `<rect x="${x.toFixed(0)}" y="${top.toFixed(0)}" width="${w.toFixed(0)}" height="3" fill="#c8ccd2" opacity=".25"/>`;
+        // ventanas
+        for (let wy = top + 10; wy < H - 8; wy += 11) {
+          for (let wx = x + 7; wx < x + w - 9; wx += 10) {
+            if (rnd() < luz) {
+              const calido = rnd() > 0.35;
+              g += `<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="4" height="5" fill="${calido ? "#f5d9a0" : "#dfe6f0"}" opacity="${(0.35 + rnd() * 0.5).toFixed(2)}"/>`;
+            }
+          }
+        }
+        edificios += g;
+        x += w + (c === 2 ? 0 : rnd() * 8);
+      }
+    });
+    cuerpo = `<rect width="${W}" height="${H}" fill="url(#bn-sky)"/>${estrellas}<rect width="${W}" height="${H}" fill="url(#bn-glow)"/>${edificios}`;
   }
-  const lo = Math.min(...velas.map((v) => v.min)), hi = Math.max(...velas.map((v) => v.max));
-  const top = 60, bottom = H - 40;
-  const y = (p) => bottom - ((p - lo) / (hi - lo)) * (bottom - top);
-  const paso = (W - 24) / (N - 1), ancho = paso * 0.42;
-  const X = (i) => 10 + i * paso;   // el último punto queda a 14 px del borde derecho
-
-  // Media móvil para la línea suave
-  const media = velas.map((_, i) => {
-    const t = velas.slice(Math.max(0, i - 4), i + 1);
-    return t.reduce((s, v) => s + v.cierre, 0) / t.length;
-  });
-  const pts = media.map((m, i) => [X(i), y(m)]);
-  let linea = `M${pts[0][0]},${pts[0][1]}`;
-  for (let i = 1; i < pts.length; i++) {
-    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], cx = (x0 + x1) / 2;
-    linea += ` C${cx},${y0} ${cx},${y1} ${x1},${y1}`;
-  }
-  const area = `M0,${pts[0][1]} L${pts[0][0]},${pts[0][1]} ${linea.slice(1).replace(/^[\d.]+,[\d.]+/, "")} L${W},${pts[pts.length - 1][1]} L${W},${H} L0,${H} Z`;
-  const [ux, uy] = pts[pts.length - 1];
-
-  let rejilla = "";
-  for (let gy = 40; gy < H; gy += 40) rejilla += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}"/>`;
-  for (let gx = 0; gx < W; gx += 75) rejilla += `<line x1="${gx}" y1="0" x2="${gx}" y2="${H}"/>`;
-
-  const candles = velas.map((v, i) => {
-    const x = X(i), sube = v.cierre >= v.apertura;
-    const c = sube ? "#2ecc71" : "#ef4f5a";
-    const y1 = y(Math.max(v.apertura, v.cierre)), y2 = y(Math.min(v.apertura, v.cierre));
-    return `<g fill="${c}" stroke="${c}" opacity="${0.18 + (i / N) * 0.5}">
-      <line x1="${x}" y1="${y(v.max)}" x2="${x}" y2="${y(v.min)}" stroke-width="1.5"/>
-      <rect x="${x - ancho / 2}" y="${y1}" width="${ancho}" height="${Math.max(2, y2 - y1)}" rx="1.5"/></g>`;
-  }).join("");
 
   contenedor.innerHTML = `
-  <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Gráfico financiero">
-    <defs>
-      <linearGradient id="bn-bg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#1b1e25"/><stop offset=".55" stop-color="#101216"/><stop offset="1" stop-color="#0c1a14"/>
-      </linearGradient>
-      <radialGradient id="bn-glow1" cx=".15" cy=".1" r=".6"><stop offset="0" stop-color="#c8ccd2" stop-opacity=".22"/><stop offset="1" stop-color="#c8ccd2" stop-opacity="0"/></radialGradient>
-      <radialGradient id="bn-glow2" cx=".9" cy=".35" r=".5"><stop offset="0" stop-color="#2ecc71" stop-opacity=".22"/><stop offset="1" stop-color="#2ecc71" stop-opacity="0"/></radialGradient>
-      <linearGradient id="bn-line" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#8d929b"/><stop offset=".6" stop-color="#e3e6ea"/><stop offset="1" stop-color="#5ff2a0"/>
-      </linearGradient>
-      <linearGradient id="bn-area" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#5ff2a0" stop-opacity=".22"/><stop offset="1" stop-color="#5ff2a0" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="bn-fade" x1="0" y1="0" x2="0" y2="1">
-        <stop offset=".55" stop-color="#0a0a0b" stop-opacity="0"/><stop offset="1" stop-color="#0a0a0b" stop-opacity=".75"/>
-      </linearGradient>
-    </defs>
-    <rect width="${W}" height="${H}" fill="url(#bn-bg)"/>
-    <rect width="${W}" height="${H}" fill="url(#bn-glow1)"/>
-    <rect width="${W}" height="${H}" fill="url(#bn-glow2)"/>
-    <g stroke="#ffffff" stroke-opacity=".05" stroke-width="1">${rejilla}</g>
-    ${candles}
-    <path d="${area}" fill="url(#bn-area)"/>
-    <path class="bn-trend" d="${linea}" fill="none" stroke="url(#bn-line)" stroke-width="3.5" stroke-linecap="round"/>
-    <circle class="bn-pulse" cx="${ux}" cy="${uy}" r="10" fill="#5ff2a0" opacity=".25"/>
-    <circle cx="${ux}" cy="${uy}" r="6" fill="#5ff2a0"/>
+  <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${encuadre}" role="img" aria-label="Banner">
+    <defs>${defs}${defsComunes}</defs>
+    ${cuerpo}
     <rect width="${W}" height="${H}" fill="url(#bn-fade)"/>
   </svg>`;
 }

@@ -11,7 +11,15 @@ const CONTENIDO = {
 
   // ---------- Datos generales ----------
   nombre: "Ángel Núñez García",
+  web: "https://angelnunezz.github.io",
+  // Lo que sale al compartir el enlace (LinkedIn, WhatsApp...). Tras cambiarlo: node herramientas/generar-preview.js
+  preview: {
+    titulo: "Ángel Núñez García · Finanzas",
+    subtitulo: "Finanzas · ADE (USAL) · Certificaciones EIP y EFA",
+    descripcion: "Estudiante de último año de ADE en la Universidad de Salamanca. Preparo las certificaciones EIP y EFA de EFPA y busco incorporarme a un equipo de finanzas."
+  },
   nombreCorto: "Ángel",
+  banner: "ciudad",                 // estilo del banner de arriba: "ciudad" u "ondas"
   foto: "img/angel.jpg",                     // p. ej. "img/angel.jpg" (vacío = se muestran las iniciales)
   email: "angelnunezgarcia04@gmail.com",
   telefono: "",                     // p. ej. "681 606 870" para mostrarlo en la web y en el CV; vacío = oculto
@@ -80,10 +88,11 @@ const CONTENIDO = {
   logros: [
     {
       titulo:  { es: "Maratón completada", en: "Marathon finisher" },
-      detalle: { es: "42,195 km", en: "42.195 km" },
+      detalle: { es: "42,195 km · abril 2026", en: "42.195 km · April 2026" },
+      certificado: "",            // p. ej. "certificados/maraton.pdf"
       texto: {
-        es: "Terminé una maratón completa. Meses de entrenamiento, constancia y cabeza fría para llegar a la meta.",
-        en: "I completed a full marathon. Months of training, consistency and a cool head to reach the finish line."
+        es: "Terminé una maratón completa el 24 de abril de 2026. Meses de entrenamiento, constancia y cabeza fría para llegar a la meta.",
+        en: "I completed a full marathon on 24 April 2026. Months of training, consistency and a cool head to reach the finish line."
       }
     }
   ],
@@ -92,10 +101,29 @@ const CONTENIDO = {
   proyectos: [
     {
       estado: { es: "En curso", en: "In progress" },
+      titulo: { es: "Curso de inversión · Aprende a invertir en 15 minutos", en: "Investing course · Learn to invest in 15 minutes" },
+      texto: {
+        es: "Muchos amigos me dicen que no saben invertir. Por eso estoy diseñando una web con la que cualquiera pueda aprender lo esencial de la inversión en solo 15 minutos y, si quiere ir más allá, profundizar con módulos para entenderlo todo mejor.",
+        en: "Many friends tell me they don't know how to invest. So I'm designing a website where anyone can learn the essentials of investing in just 15 minutes and, if they want to go further, dig deeper with modules that explain everything in more detail."
+      },
+      textoCV: {
+        es: "Diseño de una web para que cualquiera aprenda lo esencial de la inversión en 15 minutos, con módulos para profundizar.",
+        en: "Designing a website where anyone can learn the essentials of investing in 15 minutes, with modules to go deeper."
+      },
+      etiquetas: ["Educación financiera", "Inversión", "Divulgación"],
+      etiquetasEn: ["Financial literacy", "Investing", "Teaching"],
+      enlace: ""
+    },
+    {
+      estado: { es: "En curso", en: "In progress" },
       titulo: { es: "TFG · Valoración de proyectos empresariales", en: "Thesis · Business project valuation" },
       texto: {
         es: "¿Es rentable este proyecto? ¿Qué tendría que mejorar? ¿Merece la pena invertir en él? ¿Está infravalorado o sobrevalorado? En mi Trabajo de Fin de Grado respondo a estas preguntas con análisis financiero y criterios de inversión como el VAN y la TIR.",
         en: "Is this project profitable? What should it improve? Is it worth investing in? Is it undervalued or overvalued? In my bachelor's thesis I answer these questions using financial analysis and investment criteria such as NPV and IRR."
+      },
+      textoCV: {
+        es: "Análisis de proyectos empresariales con VAN y TIR: si son rentables, qué deberían mejorar y si conviene invertir en ellos.",
+        en: "Analysing business projects with NPV and IRR: whether they are profitable, what they should improve and whether they are worth investing in."
       },
       etiquetas: ["Valoración", "Rentabilidad", "VAN · TIR", "Decisión de inversión"],
       etiquetasEn: ["Valuation", "Profitability", "NPV · IRR", "Investment decisions"],
@@ -153,19 +181,24 @@ const CONTENIDO = {
   ],
 
   // ---------- Formación ----------
+  // certificado: ruta al PDF o imagen (p. ej. "certificados/eip.pdf"); vacío = sin botón
   formacion: [
     { titulo: { es: "Certificación EIP · European Investment Practitioner", en: "EIP Certification · European Investment Practitioner" },
       centro: "EFPA España",
-      fechas: { es: "Examen 17 dic 2026", en: "Exam 17 Dec 2026" } },
+      fechas: { es: "Examen 17 dic 2026", en: "Exam 17 Dec 2026" },
+      certificado: "" },
     { titulo: { es: "Certificación EFA · European Financial Advisor", en: "EFA Certification · European Financial Advisor" },
       centro: "EFPA España",
-      fechas: { es: "Examen marzo 2027", en: "Exam March 2027" } },
+      fechas: { es: "Examen marzo 2027", en: "Exam March 2027" },
+      certificado: "" },
     { titulo: { es: "Grado en Administración y Dirección de Empresas", en: "Bachelor's in Business Administration and Management" },
       centro: "Universidad de Salamanca",
-      fechas: { es: "2023 – 2027 · 4º curso", en: "2023 – 2027 · Final year" } },
+      fechas: { es: "2023 – 2027 · 4º curso", en: "2023 – 2027 · Final year" },
+      certificado: "" },
     { titulo: { es: "Bachillerato de Ciencias Sociales", en: "High School Diploma · Social Sciences" },
       centro: "Colegio María Inmaculada · Vigo",
-      fechas: { es: "", en: "" } }
+      fechas: { es: "", en: "" },
+      certificado: "" }
   ],
 
   // ---------- Herramientas ----------

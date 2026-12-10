@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Plantilla de la imagen que sale al compartir el enlace (LinkedIn, WhatsApp...).
+     Para regenerarla:  node herramientas/generar-preview.js -->
+<html lang="es"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; background: #0a0a0b; font-family: "Plus Jakarta Sans", sans-serif; color: #f5f5f7; overflow: hidden; position: relative; }
+  #banner { position: absolute; inset: 0; }
+  #banner svg { width: 100%; height: 100%; display: block; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,11,.96) 0%, rgba(10,10,11,.85) 45%, rgba(10,10,11,.25) 100%); }
+  .content { position: absolute; left: 80px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; width: 760px; }
+  .photo { width: 150px; height: 150px; border-radius: 50%; padding: 4px; margin-bottom: 34px;
+    background: linear-gradient(135deg, #f4f5f7 0%, #b9bec6 38%, #8d929b 62%, #e3e6ea 100%); }
+  .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid #0a0a0b; display: block; }
+  h1 { font-size: 68px; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+  .silver { background: linear-gradient(135deg, #f4f5f7 0%, #b9bec6 38%, #8d929b 62%, #e3e6ea 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { font-size: 30px; font-weight: 600; color: #b9bdc4; margin-top: 18px; letter-spacing: -.01em; }
+  .url { margin-top: 34px; display: inline-flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 600;
+    background: #141416; border: 1px solid #34343a; border-radius: 999px; padding: 12px 22px; align-self: flex-start; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 0 5px rgba(46,204,113,.2); }
+</style></head>
+<body>
+  <div id="banner"></div><div class="shade"></div>
+  <div class="content">
+    <div class="photo"><img id="foto"></div>
+    <h1 id="nombre"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="url"><span class="dot"></span><span id="url"></span></div>
+  </div>
+  <script src="../contenido.js"></script>
+  <script src="../js/banner.js"></script>
+  <script>
+    const C = CONTENIDO;
+    dibujarBanner(document.getElementById("banner"), C.banner);
+    document.getElementById("foto").src = "../" + C.foto;
+    const [nom, ...ap] = C.nombre.split(" ");
+    document.getElementById("nombre").innerHTML = `<span class="silver">${nom}</span> ${ap.join(" ")}`;
+    document.getElementById("sub").textContent = C.preview.subtitulo;
+    document.getElementById("url").textContent = C.web.replace(/^https?:\/\//, "");
+  </script>
+</body></html>

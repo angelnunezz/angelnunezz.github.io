@@ -17,4 +17,12 @@ Actualiza el número `?v=...` de `styles.css`, `contenido.js` y `app.js` en `ind
 
 ## Banner de la portada
 
-El gráfico del banner se dibuja con código en `js/banner.js` (no es una imagen). Para cambiar su forma, cambia el número de `seed` o la `tendencia`.
+El banner se dibuja con código en `js/banner.js` (no es una imagen). Estilos: `"ciudad"` u `"ondas"`, campo `banner` en `contenido.js`.
+
+## Certificados
+
+Guarda el PDF o la imagen en `certificados/` y pon su ruta en el campo `certificado` del título o logro en `contenido.js` (por ejemplo `"certificados/eip.pdf"`). Aparece automáticamente el botón "Ver certificado".
+
+## Vista previa al compartir
+
+`img/preview.png` es la imagen que sale al compartir el enlace. Si cambias el nombre, la foto, el banner o el subtítulo (`preview` en `contenido.js`), regenera la imagen: `node herramientas/generar-preview.js`.
