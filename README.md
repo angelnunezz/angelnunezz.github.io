@@ -14,3 +14,7 @@ Cada cambio que se sube a la rama `main` se publica automáticamente con GitHub 
 ## Al publicar un cambio
 
 Actualiza el número `?v=...` de `styles.css`, `contenido.js` y `app.js` en `index.html` (por ejemplo, con la fecha y la hora). Así los móviles descargan la versión nueva en lugar de la que tenían guardada.
+
+## Banner de la portada
+
+El gráfico del banner se dibuja con código en `js/banner.js` (no es una imagen). Para cambiar su forma, cambia el número de `seed` o la `tendencia`.

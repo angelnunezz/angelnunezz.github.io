@@ -83,11 +83,6 @@ h3 { font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; }
 
 /* ---------- Portada ---------- */
 .hero { padding: 48px 0 28px; position: relative; }
-.hero::before {
-  content: ""; position: absolute; z-index: -1; top: -40px; left: -20%; width: 140%; height: 520px;
-  background: radial-gradient(ellipse at 30% 30%, rgba(200, 204, 210, .13) 0%, rgba(10, 10, 11, 0) 60%);
-  pointer-events: none;
-}
 .avatar {
   width: 96px; height: 96px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
   font-size: 30px; font-weight: 700; color: #0a0a0b; margin-bottom: 20px;
@@ -253,7 +248,7 @@ h3 { font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; }
   .gate-buttons { grid-template-columns: 1fr; }
   .gate-buttons button { padding: 30px 16px; }
 }
-main { overflow-x: clip; }
+body { overflow-x: clip; }
 
 .contact-details { list-style: none; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px 36px; margin-top: 26px; }
 .contact-details li { display: flex; flex-direction: column; font-size: 16px; font-weight: 600; }
@@ -278,3 +273,23 @@ main { overflow-x: clip; }
 
 /* ---------- Foto en la pantalla de idioma ---------- */
 .gate-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid #0a0a0b; }
+
+/* ---------- Banner de la portada ---------- */
+.hero { padding-top: 20px; }
+.banner {
+  position: relative; height: 280px; border-radius: 24px; overflow: hidden;
+  width: min(1040px, calc(100vw - 48px)); left: 50%; transform: translateX(-50%);
+  border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+}
+.banner svg { display: block; width: 100%; height: 100%; }
+.bn-trend { stroke-dasharray: 3000; stroke-dashoffset: 3000; animation: draw 2.2s ease-out .2s forwards; }
+.bn-pulse { transform-box: fill-box; transform-origin: center; animation: bnpulse 2.4s ease-in-out infinite; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes bnpulse { 0%, 100% { transform: scale(1); opacity: .25; } 50% { transform: scale(1.9); opacity: 0; } }
+.banner + .avatar { position: relative; margin-top: -56px; margin-left: 20px; z-index: 2; box-shadow: 0 0 0 5px var(--bg), 0 14px 40px rgba(0, 0, 0, .5); }
+@media (max-width: 640px) {
+  .hero { padding-top: 12px; }
+  .banner { height: 190px; border-radius: 18px; width: calc(100vw - 24px); }
+  .banner + .avatar { margin-top: -46px; margin-left: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .bn-trend { stroke-dashoffset: 0; } }
