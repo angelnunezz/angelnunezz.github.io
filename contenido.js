@@ -19,7 +19,7 @@ const CONTENIDO = {
     descripcion: "Estudiante de último año de ADE en la Universidad de Salamanca. Preparo las certificaciones EIP y EFA de EFPA y busco incorporarme a un equipo de finanzas."
   },
   nombreCorto: "Ángel",
-  banner: "ciudad",                 // estilo del banner de arriba: "ciudad" u "ondas"
+  banner: "",                       // banner de arriba: "" = sin banner; "ciudad" u "ondas" para mostrarlo
   foto: "img/angel.jpg",                     // p. ej. "img/angel.jpg" (vacío = se muestran las iniciales)
   email: "angelnunezgarcia04@gmail.com",
   telefono: "",                     // p. ej. "681 606 870" para mostrarlo en la web y en el CV; vacío = oculto
@@ -30,8 +30,8 @@ const CONTENIDO = {
   // ---------- Solo para el CV en PDF ----------
   // El CV se genera automáticamente con estos datos y los del resto del archivo.
   perfilCV: {
-    es: "Estudiante de último año de ADE en la Universidad de Salamanca, especializándome en finanzas. Preparo la certificación EFA (European Financial Advisor) de EFPA y desarrollo mi TFG sobre valoración de proyectos empresariales. Experiencia en asesoramiento a clientes, organización de eventos y trabajo en equipo. Muy deportista, lo que me ha dado constancia y disciplina. Aprendo rápido y disfruto el trato con las personas.",
-    en: "Final-year Business Administration student at the University of Salamanca, specialising in finance. Preparing for EFPA's EFA (European Financial Advisor) certification and writing my bachelor's thesis on business project valuation. Experience in client advisory, event organisation and teamwork. A keen athlete, which has given me consistency and discipline. Fast learner and people-oriented."
+    es: "Estudiante de último año de ADE en la Universidad de Salamanca, especializándome en finanzas. Tras realizar el examen EIP de EFPA, preparo la certificación EFA (European Financial Advisor) y desarrollo mi TFG sobre valoración de proyectos empresariales. Experiencia en asesoramiento a clientes, organización de eventos y trabajo en equipo. Muy deportista, lo que me ha dado constancia y disciplina. Aprendo rápido y disfruto el trato con las personas.",
+    en: "Final-year Business Administration student at the University of Salamanca, specialising in finance. Having taken EFPA's EIP exam, now preparing for the EFA (European Financial Advisor) certification and writing my bachelor's thesis on business project valuation. Experience in client advisory, event organisation and teamwork. A keen athlete, which has given me consistency and discipline. Fast learner and people-oriented."
   },
 
   // ---------- Portada ----------
@@ -58,7 +58,7 @@ const CONTENIDO = {
       detalle:  { es: "Ene – Mar 2027", en: "Jan – Mar 2027" } },
     { etiqueta: { es: "Certificaciones", en: "Certifications" },
       valor:    { es: "EIP y EFA · EFPA", en: "EIP and EFA · EFPA" },
-      detalle:  { es: "Dic 2026 · Mar 2027", en: "Dec 2026 · Mar 2027" } },
+      detalle:  { es: "EIP realizado · EFA mar 2027", en: "EIP taken · EFA Mar 2027" } },
     { etiqueta: { es: "Inglés", en: "English" },
       valor:    { es: "Nivel B2, preparando C1", en: "B2 level, working towards C1" },
       detalle:  { es: "B2 → C1", en: "B2 → C1" } },
@@ -132,11 +132,16 @@ const CONTENIDO = {
   ],
 
   // ---------- Experiencia ----------
+  // puntosCV: las viñetas que salen en el CV (formato americano)
   experiencia: [
     {
       puesto:  { es: "Prácticas · Contabilidad y finanzas", en: "Intern · Accounting and finance" },
       empresa: "Roeirasa, S.A.U.",
       fechas:  { es: "Ene – Mar 2027", en: "Jan – Mar 2027" },
+      puntosCV: {
+        es: ["Unas 300 horas de prácticas en los departamentos de contabilidad y finanzas de una empresa líder en distribución industrial.", "Apoyo en las tareas contables y financieras del día a día, con alguna tarea de programación.", "Vuelta a la empresa en la que empecé desde el almacén, ahora en el área financiera."],
+        en: ["Around 300-hour internship in the accounting and finance departments of a leading industrial distribution company.", "Support with day-to-day accounting and finance tasks, plus some programming work.", "Returned to the company where I started in the warehouse, now on the finance side."]
+      },
       texto: {
         es: "Unas 300 horas de prácticas en las áreas de contabilidad y finanzas, con alguna tarea de programación, de una empresa líder en distribución industrial. Vuelvo a la empresa en la que empecé desde el almacén, ahora en el área financiera.",
         en: "Around 300 hours in the accounting and finance areas, with some programming tasks, at a leading industrial distribution company. I'm returning to the company where I started in the warehouse, now on the finance side."
@@ -146,6 +151,10 @@ const CONTENIDO = {
       puesto:  { es: "Promotor de eventos universitarios", en: "University events promoter" },
       empresa: "",
       fechas:  { es: "May 2024 – Sep 2026", en: "May 2024 – Sep 2026" },
+      puntosCV: {
+        es: ["Organización y promoción de eventos para jóvenes y universitarios en Salamanca y Vigo.", "Coordinación con los locales, captación de público y gestión de cada evento de principio a fin."],
+        en: ["Organised and promoted events for students and young people in Salamanca and Vigo.", "Coordinated with venues, attracted attendees and managed each event from start to finish."]
+      },
       texto: {
         es: "Organización y promoción de eventos para jóvenes y universitarios en Salamanca y Vigo: coordinación con los locales, captación de público y gestión de cada evento de principio a fin.",
         en: "Organised and promoted events for students and young people in Salamanca and Vigo: coordinating with venues, attracting attendees and managing each event from start to finish."
@@ -155,6 +164,10 @@ const CONTENIDO = {
       puesto:  { es: "Mozo de almacén", en: "Warehouse operative" },
       empresa: "Roeirasa, S.A.U.",
       fechas:  { es: "Verano 2025", en: "Summer 2025" },
+      puntosCV: {
+        es: ["Recepción, embalaje y reexpedición de pedidos; conocimiento de primera mano de la cadena logística."],
+        en: ["Received, packed and dispatched orders, gaining first-hand knowledge of the supply chain."]
+      },
       texto: {
         es: "Recepción, embalaje y reexpedición de pedidos. Empecé por el puesto más básico de la empresa y entendí de primera mano cómo funciona su cadena logística.",
         en: "Receiving, packing and dispatching orders. I started from the most basic role in the company and learned first-hand how its supply chain works."
@@ -164,6 +177,10 @@ const CONTENIDO = {
       puesto:  { es: "Monitor de viajes de fin de curso", en: "End-of-year school trip coordinator" },
       empresa: "",
       fechas:  { es: "2022 – 2023", en: "2022 – 2023" },
+      puntosCV: {
+        es: ["Captación de colegios como clientes y presentación de los paquetes de viaje.", "Asesoramiento a cada grupo según su presupuesto, incluidas las vías de financiación para alcanzarlo."],
+        en: ["Brought in schools as clients and pitched the trip packages.", "Advised each group on the best option for their budget, including financing options to reach it."]
+      },
       texto: {
         es: "Capté colegios como clientes, presenté los paquetes de viaje y asesoré a cada grupo para elegir la mejor opción según su presupuesto, incluidas las vías de financiación para alcanzarlo.",
         en: "Brought in schools as clients, pitched the trip packages and advised each group on the best option for their budget, including the financing options available to reach it."
@@ -173,6 +190,10 @@ const CONTENIDO = {
       puesto:  { es: "Monitor de campamentos deportivos", en: "Sports camp instructor" },
       empresa: "",
       fechas:  { es: "Veranos 2021 – 2023", en: "Summers 2021 – 2023" },
+      puntosCV: {
+        es: ["Coordinación de grupos de niños y jóvenes durante tres veranos: planificación de actividades y trabajo en equipo con el resto de monitores."],
+        en: ["Led groups of children and teenagers for three summers, planning activities and working as a team with the other instructors."]
+      },
       texto: {
         es: "Durante tres veranos seguidos, coordiné grupos de niños y jóvenes en campamentos deportivos: planificación de actividades, responsabilidad sobre el grupo y trabajo en equipo con el resto de monitores.",
         en: "For three consecutive summers I led groups of children and teenagers at sports camps: planning activities, taking responsibility for the group and working as a team with the other instructors."
@@ -185,7 +206,7 @@ const CONTENIDO = {
   formacion: [
     { titulo: { es: "Certificación EIP · European Investment Practitioner", en: "EIP Certification · European Investment Practitioner" },
       centro: "EFPA España",
-      fechas: { es: "Examen 17 dic 2026", en: "Exam 17 Dec 2026" },
+      fechas: { es: "Examen realizado · dic 2026", en: "Exam taken · Dec 2026" },
       certificado: "" },
     { titulo: { es: "Certificación EFA · European Financial Advisor", en: "EFA Certification · European Financial Advisor" },
       centro: "EFPA España",

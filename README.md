@@ -17,7 +17,11 @@ Actualiza el número `?v=...` de `styles.css`, `contenido.js` y `app.js` en `ind
 
 ## Banner de la portada
 
-El banner se dibuja con código en `js/banner.js` (no es una imagen). Estilos: `"ciudad"` u `"ondas"`, campo `banner` en `contenido.js`.
+El banner se dibuja con código en `js/banner.js` (no es una imagen). Ahora está desactivado (`banner: ""` en `contenido.js`); para volver a mostrarlo, pon `"ciudad"` u `"ondas"`.
+
+## CV
+
+Formato americano: una columna, sin foto ni edad, con viñetas (`puntosCV` en cada experiencia). Regenerar: `node herramientas/generar-cv.js`.
 
 ## Certificados
 

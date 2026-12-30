@@ -14,8 +14,8 @@ const path = require("path");
     // Cuánto se sale el contenido por debajo del final de la página (en píxeles)
     const overflow = await page.evaluate(() => {
       const pageBottom = document.querySelector(".page").getBoundingClientRect().bottom;
-      const lasts = [".main", ".side"].map((sel) => document.querySelector(sel).lastElementChild.getBoundingClientRect().bottom);
-      return Math.ceil(Math.max(...lasts) + 20 - pageBottom);   // 20px de margen mínimo
+      const cvBottom = document.querySelector(".cv").getBoundingClientRect().bottom;
+      return Math.ceil(cvBottom + 30 - pageBottom);   // 30px de margen mínimo
     });
     if (overflow > 0) console.warn(`AVISO (${lang}): el contenido no cabe en una página (sobran ${overflow}px)`);
     const out = path.join(root, "cv", `CV_Angel_Nunez_Garcia_${lang.toUpperCase()}.pdf`);

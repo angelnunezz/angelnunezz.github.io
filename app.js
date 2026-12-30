@@ -183,7 +183,7 @@ if (C.foto) $("gate-photo").innerHTML = `<img src="${esc(C.foto)}" alt="${esc(C.
 
 document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
-dibujarBanner($("banner"), C.banner);
+if (C.banner) dibujarBanner($("banner"), C.banner); else $("banner").remove();
 
 // Idioma: ?lang=en en la URL > elección guardada > pantalla de elección
 const fromUrl = new URLSearchParams(location.search).get("lang");

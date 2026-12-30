@@ -6,7 +6,7 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; background: #0a0a0b; font-family: "Plus Jakarta Sans", sans-serif; color: #f5f5f7; overflow: hidden; position: relative; }
-  #banner { position: absolute; inset: 0; }
+  #banner { position: absolute; inset: 0; background: radial-gradient(ellipse at 85% 30%, rgba(200,204,210,.22) 0%, rgba(10,10,11,0) 60%); }
   #banner svg { width: 100%; height: 100%; display: block; }
   .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,11,.96) 0%, rgba(10,10,11,.85) 45%, rgba(10,10,11,.25) 100%); }
   .content { position: absolute; left: 80px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; width: 760px; }
@@ -32,7 +32,7 @@
   <script src="../js/banner.js"></script>
   <script>
     const C = CONTENIDO;
-    dibujarBanner(document.getElementById("banner"), C.banner);
+    if (C.banner) dibujarBanner(document.getElementById("banner"), C.banner);
     document.getElementById("foto").src = "../" + C.foto;
     const [nom, ...ap] = C.nombre.split(" ");
     document.getElementById("nombre").innerHTML = `<span class="silver">${nom}</span> ${ap.join(" ")}`;
